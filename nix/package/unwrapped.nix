@@ -24,7 +24,7 @@ buildGo126Module (finalAttrs: {
     ];
   };
 
-  vendorHash = "sha256-nOGOu5gEAeHJ/LEKvrHRwWEneb7VUJWO7Vr2h7F1ri4=";
+  vendorHash = "sha256-OkQcTP3a91HJL5DjJdPzkwqNikj2a0LeVrPmjdniIQg=";
 
   nativeBuildInputs = [installShellFiles scdoc];
 
