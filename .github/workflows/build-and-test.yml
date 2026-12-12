@@ -17,7 +17,11 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Install Nix
-        uses: DeterminateSystems/nix-installer-action@main
+        uses: NixOS/nix-installer-action@main
+        with:
+          installer-version: 2.34.6
+          extra-conf: |
+            experimental-features = nix-command flakes
 
       - name: Initialize Cachix
         uses: cachix/cachix-action@v14
@@ -38,7 +42,7 @@ jobs:
         run: nix develop .# -c make test
 
       - name: Build Nix packages
-        run: nix build .#{nixos,nixosLegacy}
+        run: nix build .#{nixos-cli,nixos-cli-legacy}
 
       - name: Build docs
         run: nix develop .# -c make gen-docs

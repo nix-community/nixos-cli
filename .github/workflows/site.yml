@@ -18,7 +18,11 @@ jobs:
           fetch-depth: 0
 
       - name: Install Nix
-        uses: DeterminateSystems/nix-installer-action@main
+        uses: NixOS/nix-installer-action@main
+        with:
+          installer-version: 2.34.6
+          extra-conf: |
+            experimental-features = nix-command flakes
 
       - name: Initialize Cachix
         uses: cachix/cachix-action@v14
