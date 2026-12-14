@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"strings"
 
 	"github.com/coreos/go-systemd/v22/unit"
 )
@@ -124,8 +125,8 @@ func (i UnitInfo) merge(sections []*unit.UnitSection) {
 
 // Parse a systemd boolean value string into a Go boolean.
 func ParseBool(value string) bool {
-	switch value {
-	case "1", "yes", "true", "on":
+	switch strings.ToLower(value) {
+	case "1", "yes", "y", "true", "t", "on":
 		return true
 	default:
 		return false
