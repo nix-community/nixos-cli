@@ -196,7 +196,7 @@ func (l UnitList) Filter(unitsToFilter UnitList) UnitList {
 func (l UnitList) Sorted() []string {
 	keys := make([]string, 0, len(l))
 	for unit := range l {
-		keys = append(keys, strings.ToLower(unit))
+		keys = append(keys, unit)
 	}
 
 	sort.Strings(keys)
